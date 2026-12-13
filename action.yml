@@ -1,4 +1,4 @@
-name: Agent Readability Score by percall
+name: Agent Readability Score by percall.dev
 description: Grade a deployed site's agent-readability checklist with the free AI Product Index score and fail below a threshold.
 author: 110kc3
 branding:
