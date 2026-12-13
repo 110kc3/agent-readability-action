@@ -1,0 +1,30 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test score-check.test.mjs
+
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: grade
+        uses: ./
+        with:
+          url: https://index.percall.dev
+          min-score: 90
+      - run: echo "Scored ${{ steps.grade.outputs.score }} (${{ steps.grade.outputs.letter }})"

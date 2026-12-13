@@ -1,0 +1,11 @@
+{
+  "name": "agent-readability-action",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test score-check.test.mjs"
+  }
+}
